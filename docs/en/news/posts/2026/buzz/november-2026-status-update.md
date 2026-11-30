@@ -54,7 +54,7 @@ In November, we added initial support for Python 3.16, wrapped up some major com
 - We added [support for setting a minimum OS version](https://github.com/beeware/xbuild/pull/116) and [support for installing pre-releases](https://github.com/beeware/xbuild/pull/117) to `xbuild`.
 - We [fixed the linking of `libpython` for iOS `abi3` builds in Maturin](https://github.com/PyO3/maturin/pull/3366).
 - We [ensured that iOS extension modules build with Maturin set the correct `@rpath` install name](https://github.com/PyO3/maturin/pull/3368).
-- We [prevented `mimalloc` from making system calls directly on Android](https://github.com/python/cpython/pull/158530),
+- We [prevented `mimalloc` from making system calls directly on Android](https://github.com/python/cpython/pull/158530).
 - We [clarified the documentation of Android API levels](https://github.com/python/cpython/pull/162506) in CPython.
 - We [quoted paths in CPython's Apple testbed](https://github.com/python/cpython/pull/162180), so that it can be used in directories that contain spaces.
 
