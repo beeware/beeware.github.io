@@ -19,7 +19,7 @@ In November, we added initial support for Python 3.16, wrapped up some major com
 - We [added support for running iOS apps on physical devices](https://github.com/beeware/briefcase/pull/3114). Part of this change involved changing how logs are captured from iOS apps; we no longer have to run iOS logs through the Apple system log, which will improve the reliability of log capture when under load.
 - We [added the ability to select an Android system image](https://github.com/beeware/briefcase/pull/2843) and [a device type](https://github.com/beeware/briefcase/pull/3163) when creating a new Android emulator, allowing the creation of tablets, folding devices, and other device profiles.
 - We [fixed configuration lookup for Android emulators that have been renamed](https://github.com/beeware/briefcase/pull/3136).
-- We [preserved Chaquopy's bytecode caches during Android cleanup](https://github.com/beeware/briefcase/pull/3161), avoiding unnecessary reinstallation of requirements on subsequent builds.
+- We [preserved Chaquopy's bytecode caches during Android cleanup](https://github.com/beeware/briefcase/pull/3161), avoiding unnecessary re-installation of requirements on subsequent builds.
 - We [added support for declaring a default app](https://github.com/beeware/briefcase/pull/3130) that `briefcase run` and `briefcase dev` will use in projects with multiple apps.
 - We [deprecated `author` and `author_email` in favor of the PEP 621 `authors` setting](https://github.com/beeware/briefcase/pull/3131).
 - We [enabled the `conda-pypi` channel by default for Conda-based projects](https://github.com/beeware/briefcase/pull/3154).
