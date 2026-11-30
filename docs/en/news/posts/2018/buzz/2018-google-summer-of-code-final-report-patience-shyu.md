@@ -111,5 +111,5 @@ I will wrap this up by giving big thanks to [Russ](https://github.com/freakboy37
 - [Add test for wrong `iter` error message](https://github.com/beeware/voc/pull/889)
 - [Add tests for `globals` bug](https://github.com/beeware/voc/pull/891)
 - [Remove unnecessary type casts and clean up](https://github.com/beeware/voc/pull/894)
-- [Add test for problematic builtin function call](https://github.com/beeware/voc/pull/904)
+- [Add test for problematic built-in function call](https://github.com/beeware/voc/pull/904)
 - [Introduce org/python/Object type tests](https://github.com/beeware/voc/pull/905)
