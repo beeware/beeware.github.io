@@ -16,6 +16,7 @@ In November, we added initial support for Python 3.16, wrapped up some major com
 - We added initial support for Python 3.16 across the BeeWare suite of tools. We're now running BeeWare without any patches against CPython itself.
 - We finalized the addition of [Android support in Pillow](https://github.com/python-pillow/Pillow/pull/10233). The next Pillow release (expected in early January) will include official Android wheels.
 - We received approval to move [Android and iOS to Tier 2 support in NumPy](https://github.com/numpy/numpy/pull/33334). The work to do this is almost complete; we expect that the next NumPy release (in mid December) will include official iOS and Android wheels.
+- We submitted a PR to [add official Android and iOS wheels to Brotli](https://github.com/google/brotli-wheels/pull/27).
 - We [added support for running iOS apps on physical devices](https://github.com/beeware/briefcase/pull/3114). Part of this change involved changing how logs are captured from iOS apps; we no longer have to run iOS logs through the Apple system log, which will improve the reliability of log capture when under load.
 - We [added the ability to select an Android system image](https://github.com/beeware/briefcase/pull/2843) and [a device type](https://github.com/beeware/briefcase/pull/3163) when creating a new Android emulator, allowing the creation of tablets, folding devices, and other device profiles.
 - We [fixed configuration lookup for Android emulators that have been renamed](https://github.com/beeware/briefcase/pull/3136).
@@ -33,7 +34,7 @@ In November, we added initial support for Python 3.16, wrapped up some major com
 - We [replaced `dmgbuild`'s use of `hdiutil` with `diskutil`](https://github.com/dmgbuild/dmgbuild/pull/303), as `hdiutil` has been deprecated in macOS 27. As a result, `dmgbuild` now requires macOS 14 or later. Briefcase has been [updated to use this new `dmgbuild` version](https://github.com/beeware/briefcase/pull/3156).
 - We [completed the implementation of Scaffolds for iOS and macOS](https://github.com/beeware/toga/pull/4605), the first step of the app navigation plan we published at the start of the year. Work on scaffolds for all remaining platforms is in draft form.
 - We made it possible for apps to override the handling of platform lifecycle events [on iOS](https://github.com/beeware/toga/pull/4870) and [on Android](https://github.com/beeware/toga/pull/4894), and [added an Android hook for handling the Back button](https://github.com/beeware/toga/pull/4907).
-- We [added a mechanism for user-space code replace the backend implementation of a widget or other component at runtime](https://github.com/beeware/toga/pull/4905).
+- We [added a mechanism for application code to replace the backend implementation of a widget or other component at runtime](https://github.com/beeware/toga/pull/4905).
 - We [added pre-change notifications to data sources](https://github.com/beeware/toga/pull/4844), so listeners can prepare for a change before it happens.
 - We [added a `Key.CONTROL` modifier](https://github.com/beeware/toga/pull/4884) for the physical Control key on every platform.
 - We [added a Panel backend for Toga-Positron](https://github.com/beeware/toga/pull/4899), allowing [Panel](https://panel.holoviz.org) apps to be packaged as Toga apps.
