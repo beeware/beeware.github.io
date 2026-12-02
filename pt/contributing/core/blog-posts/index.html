@@ -3546,7 +3546,7 @@ aria-label="Cabeçalho"
   <a href="#create-the-post" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Etapa 2: Criar a postagem
+        Passo 2: Criar o artigo
       
     </span>
   </a>
@@ -5199,7 +5199,7 @@ aria-label="Cabeçalho"
   <a href="#create-the-post" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Etapa 2: Criar a postagem
+        Passo 2: Criar o artigo
       
     </span>
   </a>
@@ -5452,38 +5452,38 @@ aria-label="Cabeçalho"
 
 
 
-<h1 id="submitting-a-blog-post">Envio de uma postagem no blog<a class="headerlink" href="#submitting-a-blog-post" title="Permanent link">&para;</a></h1>
-<p>A maior parte do trabalho em uma postagem no blog do BeeWare é a própria redação. Além disso, há algumas etapas que são fáceis de deixar passar despercebidas na primeira vez, como adicionar um novo autor ou lidar com um corretor ortográfico que não reconhece o nome de ninguém. Este guia orienta você por todo o processo, desde verificar se todos os autores existem até ver a postagem ser publicada.</p>
-<p>O blog “The Buzz” está hospedado no <a href="https://github.com/beeware/beeware.github.io">repositório beeware.github.io</a>. Cada postagem é um arquivo Markdown que começa com um bloco de front matter, que contém detalhes como o título, a data e os autores. Quando uma solicitação de pull que adiciona uma postagem é mesclada em <code>main</code>, o site é recriado e a postagem aparece no <a href="../../../news/buzz/">blog</a>.</p>
+<h1 id="submitting-a-blog-post">Submeter um artigo no blog<a class="headerlink" href="#submitting-a-blog-post" title="Permanent link">&para;</a></h1>
+<p>A maior parte do trabalho num artigo no blog do BeeWare é a própria redação. Além disso, há alguns passos que são fáceis de deixar passar despercebidos na primeira vez, como adicionar um novo autor ou lidar com um corretor ortográfico que não reconhece o nome de ninguém. Este guia orienta-o por todo o processo, desde verificar se todos os autores existem até ver o artigo a ser publicado.</p>
+<p>O blog, “The Buzz”, está hospedado no <a href="https://github.com/beeware/beeware.github.io">repositório beeware.github.io</a>. Cada artigo é um ficheiro Markdown que começa com um bloco de conteúdo frontal, que contém detalhes como o título, a data e os autores. Quando um pedido de puxar que adiciona um artigo é misturado na área <code>main</code>, o site é recriado e o artigo aparece no <a href="../../../news/buzz/">blog</a>.</p>
 <h2 id="where-things-live">Onde as coisas vivem<a class="headerlink" href="#where-things-live" title="Permanent link">&para;</a></h2>
-<p>Estes são os arquivos e pastas com os quais você vai trabalhar. A maioria das postagens envolve apenas o primeiro deles.</p>
+<p>Estes são os ficheiros e pastas com os quais vai trabalhar. A maioria dos artigos envolve apenas o primeiro deles.</p>
 <table>
 <thead>
 <tr>
 <th>Caminho</th>
-<th>O que contém</th>
+<th>O conteúdo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>docs/en/news/posts/&lt;year&gt;/buzz/</code></td>
-<td>Postagens no blog: um arquivo Markdown por postagem.</td>
+<td><code>docs/en/news/posts/&lt;ano&gt;/buzz/</code></td>
+<td>Artigos submetidos no blog: um ficheiro Markdown por artigo.</td>
 </tr>
 <tr>
 <td><code>docs/en/news/.authors.yml</code></td>
 <td>Todos os autores que já escreveram para o site.</td>
 </tr>
 <tr>
-<td><code>docs/en/about/team/&lt;username&gt;.md</code></td>
-<td>Biografias dos membros da Equipe Bee, disponíveis na <a href="../../../about/team/">página da equipe</a>.</td>
+<td><code>docs/en/about/team/&lt;nome-utilizador&gt;.md</code></td>
+<td>Biografias dos membros da Equipa Bee, mostradas na <a href="../../../about/team/">página da equipa</a>.</td>
 </tr>
 <tr>
 <td><code>docs/en/about/images/</code></td>
-<td>Avatares para os membros da Equipe Bee.</td>
+<td>Avatares para os membros da Equipa Bee.</td>
 </tr>
 <tr>
 <td><code>scripts/new_post.py</code></td>
-<td>Um script que cria uma nova postagem com os campos iniciais preenchidos.</td>
+<td>Um script que cria um novo artigo com os campos frontais preenchidos.</td>
 </tr>
 <tr>
 <td><code>docs/spelling_wordlist</code></td>
@@ -5493,18 +5493,18 @@ aria-label="Cabeçalho"
 </table>
 <h2 id="before-you-start">Antes de começar<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <p>Os membros da Equipe Bee podem escrever e enviar uma postagem sem precisar pedir permissão primeiro. Se você não faz parte da Equipe Bee, pedimos que obtenha a aprovação da Equipe Bee antes de começar a escrever. Dessa forma, você não perderá tempo com uma postagem que acabe não se encaixando no blog. Entre em contato conosco no <a href="https://beeware.org/bee/chat/">servidor do BeeWare no Discord</a> para propor sua postagem.</p>
-<p>Há duas coisas de que você vai precisar no seu computador:</p>
+<p>Há duas coisas de que vai precisar no seu computador:</p>
 <ul>
 <li>Python 3.12 ou mais recente. O script que cria novas postagens não funciona em versões mais antigas. (Ele apresenta uma falha com um <code>SyntaxError</code> antes mesmo de solicitar qualquer informação, o que pode causar confusão se você não estiver esperando por isso.)</li>
 <li><code>aspell</code>, que é utilizado pelo corretor ortográfico. No macOS, instale-o com <code>brew install aspell</code>. No Ubuntu, use <code>sudo apt-get install aspell aspell-en</code>.</li>
 </ul>
-<p>Em seguida, clone o repositório, crie um ambiente virtual e instale os pré-requisitos de desenvolvimento:</p>
+<p>Em seguida, clone o repositório, depois crie um ambiente virtual e instale os requisitos de desenvolvimento:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
 <span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>venv/bin/activate
 <span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--group<span class="w"> </span>dev
 </code></pre></div>
 <p>Isso configura um ambiente Python separado do restante do seu sistema e instala <code>tox</code> e <code>pre-commit</code>, que cuidam da compilação, visualização e verificação do site.</p>
-<p>Em seguida, <a href="../../guide/how/branches/">crie um branch</a> para a sua postagem.</p>
+<p>Em seguida, <a href="../../guide/how/branches/">crie um ramo</a> para o seu artigo.</p>
 <h2 id="check-authors">Passo 1: Verifique se todos os autores existem<a class="headerlink" href="#check-authors" title="Permanent link">&para;</a></h2>
 <p>Todo autor de uma postagem precisa ter um registro em <code>docs/en/news/.authors.yml</code>. Funciona como uma lista de convidados do blog: se um nome não estiver nela, o sistema de publicação não permitirá que a postagem seja publicada.</p>
 <p>Cada entrada é identificada pelo nome de usuário do autor no GitHub; portanto, procure no arquivo o nome de usuário de cada autor. A correspondência deve ser exata, incluindo maiúsculas e minúsculas. No que diz respeito à compilação, <code>Oliver-Leigh</code> e <code>oliver-leigh</code> são duas pessoas diferentes.</p>
@@ -5512,7 +5512,7 @@ aria-label="Cabeçalho"
 <div class="highlight"><pre><span></span><code>Não foi possível encontrar o autor '&lt;username&gt;'
 </code></pre></div>
 <p>Isso significa que a compilação está indicando que a postagem menciona alguém que ainda não está em <code>.authors.yml</code>.</p>
-<h2 id="create-the-post">Etapa 2: Criar a postagem<a class="headerlink" href="#create-the-post" title="Permanent link">&para;</a></h2>
+<h2 id="create-the-post">Passo 2: Criar o artigo<a class="headerlink" href="#create-the-post" title="Permanent link">&para;</a></h2>
 <p>Existe um script que cria o arquivo da postagem para você, com as informações iniciais já preenchidas. Na raiz do repositório, com seu ambiente virtual ativo, execute:</p>
 <div class="highlight"><pre><span></span><code><span class="gp gp-VirtualEnv">(venv)</span> <span class="gp">$ </span>python<span class="w"> </span>scripts/new_post.py
 </code></pre></div>
