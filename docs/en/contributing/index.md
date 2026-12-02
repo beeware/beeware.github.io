@@ -23,3 +23,7 @@ Are you joining the BeeWare project at a **sprint**? A sprint is an unstructured
 We also have a [special gift](challenge-coins.md) for anyone who contributes at a sprint.
 
 Any contribution at any time entitles you to a challenge coin, however we can generally only hand them out at in-person events.
+
+## [Core team processes](core/index.md)
+
+These guides document the processes the Bee Team use to manage the project and perform other administrative tasks.
