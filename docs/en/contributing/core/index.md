@@ -1,6 +1,6 @@
 # Core team processes { #core-team-processes }
 
-These guides document processes followed by the Bee Team.
+These guides document the processes the Bee Team use to manage the project and perform other administrative tasks.
 
 ## [Submitting a blog post](blog-posts.md)
 
