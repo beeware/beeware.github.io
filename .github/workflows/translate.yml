@@ -54,7 +54,8 @@ jobs:
         env:
           WEBLATE_API_TOKEN: ${{ secrets.WEBLATE_API_TOKEN }}
         run: |
-          cat <<EOF > ~/.weblate
+          mkdir -p ~/.config
+          cat <<EOF > ~/.config/weblate
           [weblate]
           url = https://hosted.weblate.org/api/
           translation = beeware/website
