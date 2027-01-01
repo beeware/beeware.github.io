@@ -12,6 +12,7 @@ These are the files and folders you'll work with. Most posts only involve the fi
 |--------------------------------------|-----------------------------------------------------------------|
 | `docs/en/news/posts/<year>/buzz/`    | Blog posts, one Markdown file per post.                         |
 | `docs/en/news/.authors.yml`          | Every author who has written for the site.                      |
+| `docs/en/news/.team.yml`             | Extra details for Bee Team members and event post authors.      |
 | `docs/en/about/team/<username>.md`   | Bios for Bee Team members, shown on the [team page](../../about/team.md). |
 | `docs/en/about/images/`              | Avatars for Bee Team members.                                   |
 | `scripts/new_post.py`                | A script that creates a new post with the front matter filled in. |
@@ -47,7 +48,7 @@ Each entry is keyed by the author's GitHub username, so search the file for each
 If anyone is missing, head to [Adding a new author](#adding-a-new-author) and add them before going any further. If you skip this step, the site build fails with:
 
 ```text
-Couldn't find author '<username>'
+couldn't find author '<username>'
 ```
 
 That's the build telling you the post lists someone who isn't in `.authors.yml` yet.
@@ -150,7 +151,7 @@ This runs two sets of checks. `pre-commit` checks the Markdown formatting, and f
 
 ## Step 6: Open a pull request { #open-a-pull-request }
 
-Commit the post, along with any changes to `.authors.yml`, team bios, avatars, or `docs/spelling_wordlist`, and open a pull request against `main`. Fill in the pull request template, including the checklist. The "Check PR template" job fails if any of it is missing, so it's worth doing up front.
+Commit the post, along with any changes to `.authors.yml`, `.team.yml`, team bios, avatars, or `docs/spelling_wordlist`, and open a pull request against `main`. Fill in the pull request template, including the checklist. The "Check PR template" job fails if any of it is missing, so it's worth doing up front.
 
 Read the Docs builds a preview of the whole site for every pull request, and the link shows up in the pull request's checks. It's a good way to give the post one last read, and to share it with reviewers who don't want to build the site themselves.
 
@@ -158,7 +159,13 @@ Once the pull request is approved and merged, the "Publish site" workflow rebuil
 
 ## Adding a new author { #adding-a-new-author }
 
-Author entries live in `docs/en/news/.authors.yml`, under the `authors:` key, and each one is keyed by the author's GitHub username. What goes in an entry depends on whether the author is on the Bee Team. Guest authors need a handful of fields. Bee Team members need a few more, plus an avatar and a bio, because the team page is built from the same file.
+Author entries live in `docs/en/news/.authors.yml`, under the `authors:` key, and each one is keyed by the author's GitHub username. What goes in an entry depends on whether the author is on the Bee Team. Guest authors need a handful of fields. Bee Team members also need an entry in `docs/en/news/.team.yml`, plus an avatar and a bio, because the team page is built from both files.
+
+`.authors.yml` only accepts the `name`, `description`, `avatar`, and `url` fields. Any other field there fails the build with:
+
+```text
+author '<username>' in 'news/.authors.yml' has unknown option(s): <field>
+```
 
 ### Guest authors { #guest-authors }
 
@@ -167,7 +174,6 @@ For anyone who isn't on the Bee Team, such as a Google Summer of Code student or
 ```yaml
   brutusthebee:
     name: Brutus the Bee
-    short_name: Brutus
     description: Guest author
     avatar: https://avatars.githubusercontent.com/u/20432436
     url: https://github.com/brutusthebee
@@ -176,41 +182,55 @@ For anyone who isn't on the Bee Team, such as a Google Summer of Code student or
 Here's what each field does:
 
 - `name`: The author's full name, as it should appear on posts. Required.
-- `short_name`: The name used in running text. It's optional for guest authors, but required for anyone listed on an event post.
 - `description`: A short line shown with the author's name, such as `2018 Google Summer of Code Student` or `Curtin Capstone Team`. Required.
 - `avatar`: The author's GitHub avatar, in the form `https://avatars.githubusercontent.com/u/<id>`, where `<id>` is the author's numeric GitHub user ID. You can find it by running `gh api users/<username> --jq .id`, or by looking for the `id` field at `https://api.github.com/users/<username>`. Required.
 - `url`: The author's GitHub profile. Optional.
 
+If a guest author is listed on an event post, they also need a `short_name`, the name used in running text. It goes in `.team.yml`, at the top level of the file:
+
+```yaml
+brutusthebee:
+  short_name: Brutus
+```
+
 ### Bee Team members { #bee-team-members }
 
-If you've recently joined the Bee Team, welcome! This section walks you through adding yourself. The [team page](../../about/team.md) is generated from `.authors.yml`, so you'll need a few more things than a guest author does.
+If you've recently joined the Bee Team, welcome! This section walks you through adding yourself. The [team page](../../about/team.md) is generated from `.authors.yml` and `.team.yml`, so you'll need a few more things than a guest author does.
 
 1. **An entry in `.authors.yml`.** Add it after the most recently joined team member. (The order in the file doesn't affect the team page, which sorts everyone by join date.)
 
     ```yaml
       brutusthebee:
         name: Brutus the Bee
-        short_name: Brutus
-        pronoun: he
         description: Apiarist
         avatar: about/images/brutusthebee.png
         url: about/team/#brutusthebee
-        join_date: 2026-11-30
-        mastodon: "@beeware@fosstodon.org"
-        email: contact@beeware.org
     ```
 
-    - `name` and `short_name`: Your full name, and the name used in running text. Team members need both.
-    - `pronoun`: One of `he`, `she`, or `they`. **Any other value, or leaving it out, silently leaves you off the team page.** There's no error, so it's an easy one to miss.
+    - `name`: Your full name.
     - `description`: Your role on the team. New team members are `Apiarist`.
     - `avatar`: `about/images/<username>.png`.
     - `url`: `about/team/#<username>`, which links to your entry on the team page.
+
+2. **An entry in `.team.yml`.** Add it after the most recently joined team member. Entries in this file go at the top level, not under an `authors:` key.
+
+    ```yaml
+    brutusthebee:
+      short_name: Brutus
+      pronoun: he
+      join_date: 2026-11-30
+      mastodon: "@beeware@fosstodon.org"
+      email: contact@beeware.org
+    ```
+
+    - `short_name`: The name used in running text. Required.
+    - `pronoun`: One of `he`, `she`, or `they`. **Any other value, or leaving it out, silently leaves you off the team page.** There's no error, so it's an easy one to miss.
     - `join_date`: The date you joined the Bee Team, in `YYYY-MM-DD` format. This is what puts you on the team page.
     - `mastodon`: Optional. Your Mastodon handle in `@user@instance` form. It needs to be in quotes, because an unquoted value can't start with `@`.
     - `email`: Optional. If you include it, it's shown publicly on the team page.
 
-2. **An avatar.** A square `.png` image, saved as `docs/en/about/images/<username>.png`. Most of the existing avatars are around 512 by 512 pixels, so aim for that.
+3. **An avatar.** A square `.png` image, saved as `docs/en/about/images/<username>.png`. Most of the existing avatars are around 512 by 512 pixels, so aim for that.
 
-3. **A bio.** A Markdown file at `docs/en/about/team/<username>.md`, with a paragraph or two about you, written in the third person, with no heading. Reading a few of the existing bios will give you a sense of the tone. The bio is spell-checked like any other page. If the file is missing, the team page breaks, so add it in the same pull request as your `.authors.yml` entry.
+4. **A bio.** A Markdown file at `docs/en/about/team/<username>.md`, with a paragraph or two about you, written in the third person, with no heading. Reading a few of the existing bios will give you a sense of the tone. The bio is spell-checked like any other page. If the file is missing, the team page breaks, so add it in the same pull request as your `.authors.yml` and `.team.yml` entries.
 
-When a team member steps back, change their `description` to `Team Member Emeritus`, and add an `emeritus_date` in `YYYY-MM-DD` format. They'll move to the "Emeritus team members" section of the team page.
+When a team member steps back, change their `description` in `.authors.yml` to `Team Member Emeritus`, and add an `emeritus_date` in `YYYY-MM-DD` format to their entry in `.team.yml`. They'll move to the "Emeritus team members" section of the team page.
