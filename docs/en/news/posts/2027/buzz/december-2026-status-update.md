@@ -7,7 +7,7 @@ categories:
 - Buzz
 ---
 
-Progress in December was slowed by to the end-of-year break, but we have been able to make a number of major improvements to Toga, Briefcase, and `xbuild`.
+Progress in December was slowed by the end-of-year break, but we have been able to make a number of major improvements to Toga, Briefcase, and `xbuild`.
 
 <!-- more -->
 
